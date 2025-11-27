@@ -165,36 +165,59 @@ using System.IO;
 
 
 
-
-
-
+// 27.11.2025
 
 // Dziedziczenie  -  praktyczny przykład do tworzenia gier
 
 
 
-
-
-Soldier soldier = new();
+Soldier soldier = new Soldier();
 
 soldier.InitSoldier(5, 3, "Soldier", 2);
 
 soldier.TakeDamage(6);
 
-// Task 0 - Dodaj metodę PrintStatus do klasy Unit, która wyświetla informacje o jednostce
+soldier.PrintStatus();
 
-// Task 0.5 - Dodaj przeładowanie metody PrintStatus dla żołnieża, aby dodatkowo wyświetlały jego punkty pancerza.
+// Task 0 - Dodaj metodę PrintStatus do klasy Unit, która wyświetla informacje o jednostce. -> Done
 
-// Task 1 - stwórz enum zaklęć oraz klasę Spell, która zawiera jego nazwę, koszt many oraz efekt - efekt to liczba całkowita ujemna albo dodatnia.
+// Task 0.5 - Dodaj przeładowanie metody PrintStatus dla żołnieża, aby dodatkowo wyświetlały jego punkty pancerza. -> Done
+
+// Task 1 - stwórz enum zaklęć oraz klasę Spell, która zawiera jego nazwę, koszt many oraz efekt - efekt to liczba całkowita ujemna albo dodatnia. -> Done
+
+Spell spell1 = new Spell()
+{
+    name = Spells.Fireball,
+    cost = 3,
+    effect = -3
+};
+
+Spell spell2 = new Spell()
+{
+    name = Spells.Heal,
+    cost = 4,
+    effect = 2
+};
+
+List<Spell> spells = [spell1, spell2];
+
+// Task 2 - stwórz klasę Mage, która dziedzicy po klasie Unit i posiada dodatkowo 2 pola: mana oraz listę zaklęć (listę klasy Spell). -> Done
 
 
-// Task 2 - stwórz klasę Mage, która dziedzicy po klasie Unit i posiada dodatkowo 2 pola: mana oraz listę zaklęć (listę klasy Spell).
+Mage mage = new Mage();
+
+mage.InitMage(3, 1, "Mage", 10, spells);
 
 // Task 3 - wzbogać klasę Unit o metodę ProcessInput, która wywołuje metodę Heal bądź TakeDamage w zależności od parametru int (dodatnie lub ujemne)
 
 //Task 4 - dodaj Metodę CastSpell dla maga oraz DealDamage dla żołnieża, jako parametr otrzymują obiekt klasy Unit.
 // Dla maga wywołanie zaklęcia zmniejsza jego manę. Upewnij się, czy mag może wywołać zaklęcie sprawdzając obecny stan many
 
-// Reflection - przydatne w kontrolerach
 
 
+
+UnitHandler handler = new();
+
+handler.WhatIsThisUnit(soldier);
+
+handler.WhatIsThisUnit(mage);
